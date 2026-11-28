@@ -17,7 +17,7 @@ const crypto = require('node:crypto');
 const { DatabaseSync } = require('node:sqlite');
 
 const PUERTO = Number(process.env.PORT || 3000);
-const HOST = process.env.HOST || '127.0.0.1';
+const HOST = process.env.HOST || '0.0.0.0';
 // Candado del laboratorio (NO es parte de las vulnerabilidades): solo se activa en la nube
 const CLAVE_ACCESO = process.env.LAB_CLAVE_ACCESO || '';
 const EVAL_PERMITIDO = !CLAVE_ACCESO || process.env.LAB_PERMITIR_EVAL === '1';
