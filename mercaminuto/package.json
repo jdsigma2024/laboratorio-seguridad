@@ -1,0 +1,10 @@
+{
+  "name": "mercaminuto",
+  "version": "0.9.0",
+  "description": "Mercado estudiantil UNIMINUTO - software vulnerable a propósito para el laboratorio de seguridad",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=22.13" },
+  "license": "UNLICENSED",
+  "private": true
+}

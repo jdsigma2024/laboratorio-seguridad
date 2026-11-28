@@ -1,0 +1,3 @@
+MANUAL DE USO - Kit Arduino UNO
+1. Verifique que el kit tenga la placa, el cable USB y la protoboard.
+2. No conecte motores directamente a los pines.

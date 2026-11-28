@@ -1,0 +1,4 @@
+MANUAL DE USO - Osciloscopio digital Rigol DS1054Z
+1. Conecte la sonda al canal 1.
+2. Presione AUTO para ajustar la escala.
+3. Devuelva el equipo con las sondas enrolladas.

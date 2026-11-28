@@ -1,0 +1,345 @@
+{
+ "openapi": "3.0.3",
+ "info": {
+  "title": "MercaMinuto API",
+  "version": "1.0.0",
+  "description": "Mercado estudiantil de emprendimientos UNIMINUTO. Software vulnerable a propósito: úselo solo en 127.0.0.1."
+ },
+ "servers": [
+  {
+   "url": "/",
+   "description": "Este mismo servidor"
+  }
+ ],
+ "components": {
+  "securitySchemes": {
+   "bearerAuth": {
+    "type": "http",
+    "scheme": "bearer"
+   }
+  }
+ },
+ "paths": {
+  "/api/registro": {
+   "post": {
+    "summary": "Crear cuenta",
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    },
+    "tags": [
+     "Cuentas"
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "correo": {
+          "type": "string",
+          "example": "nuevo@uniminuto.edu.co"
+         },
+         "nombre": {
+          "type": "string",
+          "example": "Estudiante Nuevo"
+         },
+         "clave": {
+          "type": "string",
+          "example": "Clave2026*"
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/login": {
+   "post": {
+    "summary": "Iniciar sesión (devuelve un token)",
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    },
+    "tags": [
+     "Cuentas"
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "correo": {
+          "type": "string",
+          "example": "sofia@uniminuto.edu.co"
+         },
+         "clave": {
+          "type": "string",
+          "example": "Sofia2026*"
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/productos": {
+   "get": {
+    "summary": "Listar productos por categoría",
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    },
+    "tags": [
+     "Productos"
+    ],
+    "parameters": [
+     {
+      "name": "categoria",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "example": "Comida"
+      },
+      "description": ""
+     }
+    ]
+   }
+  },
+  "/api/imagenes": {
+   "get": {
+    "summary": "Imagen de un producto",
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    },
+    "tags": [
+     "Productos"
+    ],
+    "parameters": [
+     {
+      "name": "nombre",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "example": "arepas.svg"
+      },
+      "description": ""
+     }
+    ]
+   }
+  },
+  "/api/descuento": {
+   "post": {
+    "summary": "Calcular un precio con descuento",
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    },
+    "tags": [
+     "Productos"
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "precio": {
+          "type": "number",
+          "example": 12000
+         },
+         "expresion": {
+          "type": "string",
+          "example": "precio * 0.9"
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/mis-pedidos": {
+   "get": {
+    "summary": "Pedidos del usuario autenticado",
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    },
+    "tags": [
+     "Pedidos"
+    ],
+    "security": [
+     {
+      "bearerAuth": []
+     }
+    ]
+   }
+  },
+  "/api/pedidos": {
+   "post": {
+    "summary": "Hacer un pedido",
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    },
+    "tags": [
+     "Pedidos"
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "producto_id": {
+          "type": "integer",
+          "example": 1
+         },
+         "cantidad": {
+          "type": "integer",
+          "example": 2
+         },
+         "direccion": {
+          "type": "string",
+          "example": "Sede Calle 80, salón 302"
+         }
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "bearerAuth": []
+     }
+    ]
+   }
+  },
+  "/api/pedidos/{pedido_id}": {
+   "get": {
+    "summary": "Ver un pedido",
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    },
+    "tags": [
+     "Pedidos"
+    ],
+    "parameters": [
+     {
+      "name": "pedido_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer",
+       "example": 3
+      },
+      "description": ""
+     }
+    ],
+    "security": [
+     {
+      "bearerAuth": []
+     }
+    ]
+   },
+   "patch": {
+    "summary": "Modificar un pedido (cantidad o dirección)",
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    },
+    "tags": [
+     "Pedidos"
+    ],
+    "parameters": [
+     {
+      "name": "pedido_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer",
+       "example": 3
+      },
+      "description": ""
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "cantidad": {
+          "type": "integer",
+          "example": 3
+         },
+         "direccion": {
+          "type": "string",
+          "example": "Sede Calle 80, salón 105"
+         }
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "bearerAuth": []
+     }
+    ]
+   }
+  },
+  "/api/reportes/ventas": {
+   "get": {
+    "summary": "Reporte de ventas por día (administrador)",
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    },
+    "tags": [
+     "Reportes"
+    ],
+    "parameters": [
+     {
+      "name": "dias",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "example": 30
+      },
+      "description": ""
+     }
+    ],
+    "security": [
+     {
+      "bearerAuth": []
+     }
+    ]
+   }
+  }
+ }
+}

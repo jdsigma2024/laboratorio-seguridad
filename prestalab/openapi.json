@@ -1,0 +1,316 @@
+{
+ "openapi": "3.0.3",
+ "info": {
+  "title": "PrestaLab UNIMINUTO API",
+  "version": "1.0.0",
+  "description": "Préstamo de equipos de laboratorio. Software vulnerable a propósito: úselo solo en 127.0.0.1."
+ },
+ "servers": [
+  {
+   "url": "/",
+   "description": "Este mismo servidor"
+  }
+ ],
+ "components": {
+  "securitySchemes": {
+   "bearerAuth": {
+    "type": "http",
+    "scheme": "bearer"
+   }
+  }
+ },
+ "paths": {
+  "/api/registro": {
+   "post": {
+    "summary": "Crear cuenta",
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    },
+    "tags": [
+     "Cuentas"
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "correo": {
+          "type": "string",
+          "example": "nuevo@uniminuto.edu.co"
+         },
+         "nombre": {
+          "type": "string",
+          "example": "Estudiante Nuevo"
+         },
+         "clave": {
+          "type": "string",
+          "example": "Clave2026*"
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/login": {
+   "post": {
+    "summary": "Iniciar sesión (devuelve un token JWT)",
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    },
+    "tags": [
+     "Cuentas"
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "correo": {
+          "type": "string",
+          "example": "carlos@uniminuto.edu.co"
+         },
+         "clave": {
+          "type": "string",
+          "example": "Carlos2026*"
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/equipos": {
+   "get": {
+    "summary": "Buscar equipos",
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    },
+    "tags": [
+     "Equipos"
+    ],
+    "parameters": [
+     {
+      "name": "q",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "example": "Arduino"
+      },
+      "description": "Texto a buscar en nombre o categoría"
+     }
+    ]
+   }
+  },
+  "/api/manuales": {
+   "get": {
+    "summary": "Descargar el manual de un equipo",
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    },
+    "tags": [
+     "Equipos"
+    ],
+    "parameters": [
+     {
+      "name": "archivo",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "example": "arduino.txt"
+      },
+      "description": ""
+     }
+    ]
+   }
+  },
+  "/api/mis-prestamos": {
+   "get": {
+    "summary": "Préstamos del usuario autenticado",
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    },
+    "tags": [
+     "Préstamos"
+    ],
+    "security": [
+     {
+      "bearerAuth": []
+     }
+    ]
+   }
+  },
+  "/api/prestamos": {
+   "post": {
+    "summary": "Solicitar un préstamo",
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    },
+    "tags": [
+     "Préstamos"
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "equipo_id": {
+          "type": "integer",
+          "example": 2
+         },
+         "fecha_inicio": {
+          "type": "string",
+          "example": "2026-12-01"
+         },
+         "fecha_fin": {
+          "type": "string",
+          "example": "2026-12-05"
+         },
+         "observaciones": {
+          "type": "string",
+          "example": "Práctica de sensores"
+         }
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "bearerAuth": []
+     }
+    ]
+   }
+  },
+  "/api/prestamos/{prestamo_id}": {
+   "get": {
+    "summary": "Ver un préstamo",
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    },
+    "tags": [
+     "Préstamos"
+    ],
+    "parameters": [
+     {
+      "name": "prestamo_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer",
+       "example": 3
+      },
+      "description": ""
+     }
+    ],
+    "security": [
+     {
+      "bearerAuth": []
+     }
+    ]
+   },
+   "patch": {
+    "summary": "Modificar un préstamo (fecha de entrega u observaciones)",
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    },
+    "tags": [
+     "Préstamos"
+    ],
+    "parameters": [
+     {
+      "name": "prestamo_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer",
+       "example": 3
+      },
+      "description": ""
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "fecha_fin": {
+          "type": "string",
+          "example": "2026-12-06"
+         },
+         "observaciones": {
+          "type": "string",
+          "example": "Necesito un día más"
+         }
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "bearerAuth": []
+     }
+    ]
+   }
+  },
+  "/api/inventario/exportar": {
+   "get": {
+    "summary": "Exportar inventario en CSV (laboratorista o administrador)",
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    },
+    "tags": [
+     "Inventario"
+    ],
+    "parameters": [
+     {
+      "name": "filas",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "example": 100
+      },
+      "description": ""
+     }
+    ],
+    "security": [
+     {
+      "bearerAuth": []
+     }
+    ]
+   }
+  }
+ }
+}

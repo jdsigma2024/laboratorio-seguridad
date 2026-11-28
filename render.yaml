@@ -1,0 +1,32 @@
+# Blueprint de Render para el laboratorio de seguridad (PrestaLab + MercaMinuto).
+# Render pedirá el valor de LAB_CLAVE_ACCESO al crear los servicios: use la clave que dará al curso.
+services:
+  - type: web
+    name: prestalab
+    runtime: python
+    rootDir: prestalab
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app --bind 0.0.0.0:$PORT --workers 1 --threads 4
+    healthCheckPath: /salud
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.8
+      - key: LAB_CLAVE_ACCESO
+        sync: false
+
+  - type: web
+    name: mercaminuto
+    runtime: node
+    rootDir: mercaminuto
+    plan: free
+    buildCommand: echo "MercaMinuto no tiene dependencias"
+    startCommand: node server.js
+    healthCheckPath: /salud
+    envVars:
+      - key: NODE_VERSION
+        value: 22.22.0
+      - key: HOST
+        value: 0.0.0.0
+      - key: LAB_CLAVE_ACCESO
+        sync: false
